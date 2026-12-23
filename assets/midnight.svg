@@ -45,7 +45,44 @@
 <g transform="translate(109 49) skewX(-8)" ><use href="#hand" transform="translate(14 20)" stroke="#2c0e63" stroke-width="51" opacity="0.35"/><use href="#hand" transform="translate(10 14)" stroke="#130b6c" stroke-width="49" opacity="1"/><use href="#hand" transform="translate(8 12)" stroke="#1425ae" stroke-width="48" opacity="1"/><use href="#hand" transform="translate(5 9)" stroke="#1736de" stroke-width="48" opacity="1"/><use href="#hand" transform="translate(3 5)" stroke="#0054f0" stroke-width="49" opacity="1"/><use href="#hand" transform="translate(0 0)" stroke="#092dad" stroke-width="49" opacity="1"/><use href="#hand" transform="translate(0 -1)" stroke="url(#blueRim)" stroke-width="43" opacity="1"/><use href="#hand" transform="translate(0 -3)" stroke="#61a3fd" stroke-width="34" opacity="1"/><use href="#hand" transform="translate(-0.4 -3.5)" stroke="#f8fdff" stroke-width="31" opacity="1"/><use href="#hand" transform="translate(0 -3)" stroke="url(#pearl)" stroke-width="27" opacity="1"/><use href="#hand" transform="translate(-1 -9)" stroke="#fff" stroke-width="5" opacity="0.75"/></g>
 <g id="enter-home" transform="translate(872 257)">
   <title>点击进入</title>
-  <style>@media (max-width: 560px) { #enter-home { transform: translate(839px,255px) scale(1.14,1.06); } }</style>
+  <style>
+    @media (max-width: 560px) {
+      #enter-home { transform: translate(839px,255px) scale(1.14,1.06); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .enter-hand { animation: enter-tap 2.2s steps(2,end) infinite; }
+      .enter-tip { animation: enter-bend 2.2s step-end infinite; }
+      .enter-rays { transform-origin: 26px 10px; animation: enter-pop 2.2s steps(3,end) infinite; }
+      .enter-arrow { animation: enter-hop 2.2s steps(3,end) infinite; }
+      .enter-lit { animation: enter-lit 2.2s steps(2,end) infinite; }
+      .enter-next, .enter-next .enter-lit { animation-delay: .14s; }
+    }
+    @keyframes enter-tap {
+      0%,8%,44%,100% { transform: translate(0,0); }
+      16%,18% { transform: translate(-2px,-4px); }
+      23%,30% { transform: translate(0,2px); }
+      36% { transform: translate(0,-2px); }
+    }
+    @keyframes enter-bend {
+      0%,31%,100% { transform: none; }
+      23% { transform: translateY(2px) scaleY(.5); }
+    }
+    @keyframes enter-pop {
+      0%,22%,46%,100% { opacity: 0; }
+      23% { opacity: 1; transform: translateY(6px) scale(.75); }
+      31% { opacity: 1; transform: translateY(6px) scale(1.18); }
+      37% { opacity: 1; transform: translateY(1px) scale(1.32); }
+      45% { opacity: 0; transform: scale(1.35); }
+    }
+    @keyframes enter-hop {
+      0%,23%,48%,54%,79%,100% { transform: translateX(0); }
+      30%,38%,61%,69% { transform: translateX(5px); }
+    }
+    @keyframes enter-lit {
+      0%,26%,45%,57%,76%,100% { opacity: 0; }
+      29%,38%,60%,69% { opacity: 1; }
+    }
+  </style>
   <defs>
     <linearGradient id="enter-face" x2="0" y2="100%">
       <stop stop-color="#fffef0"/><stop offset=".49" stop-color="#fff4ae"/><stop offset=".5" stop-color="#ffd450"/><stop offset="1" stop-color="#ffeb80"/>
@@ -57,13 +94,13 @@
       <path transform="translate(68)" d="M1 3l3-3 6 6-3 3zm-1 8h9v12q2 3 7 3h15l-1 4H16q-6 0-9-3l-5 4-2-4 5-4v-8H0ZM14 0h4v5h5V0h4v5h3v4h-3v5h4v4h-4v7h-4v-7h-5q-1 5-5 8l-3-3q3-2 4-5h-4v-4h4V9h-3V5h3Zm4 9v5h5V9Z" fill-rule="evenodd"/>
       <path transform="translate(103)" d="M8 4l2-4 8 4q2 15 13 23l-3 4Q19 24 16 14 12 25 3 31l-3-4Q12 19 13 7Z"/>
     </g>
-    <path id="enter-chevron" d="M0 0h6l9 11L6 22H0l9-11Z" stroke="#051b6a" stroke-width="2.7" paint-order="stroke" fill="url(#enter-arrow)"/>
+    <path id="enter-chevron" d="M0 0h6l9 11L6 22H0l9-11Z" stroke="#051b6a" stroke-width="2.7" paint-order="stroke"/>
   </defs>
   <g shape-rendering="crispEdges">
     <path d="M3 4H241V56H3Z" fill="#061246" opacity=".6"/>
     <path fill="#061552" d="M0 0h238v52H0z"/>
     <path fill="#cf5908" d="M2 2h234v48H2z"/>
-    <path fill="white" d="M2 2h220l-5 5H7v38l-5 5Z"/>
+    <path fill="white" d="M2 2h234l-5 5H7v38l-5 5Z"/>
     <path fill="#ff952c" d="M4 4h230v44H4z"/>
     <path fill="#fff4ae" d="M4 4h230l-3 3H7v38l-3 3Z"/>
     <path fill="url(#enter-face)" d="M6 6h226v40H6Z"/>
@@ -73,12 +110,29 @@
     <use href="#enter-letters" fill="#fff" y="1.75"/>
     <use href="#enter-letters" fill="#111e68"/>
   </g>
-  <g transform="translate(13 10) scale(2)" shape-rendering="crispEdges">
-      <path fill="#0b185b" d="M5 0h3v1h-3ZM4 1h1v1h-1ZM8 1h1v1h-1ZM4 2h1v1h-1ZM8 2h1v1h-1ZM4 3h1v1h-1ZM8 3h1v1h-1ZM4 4h1v1h-1ZM8 4h3v1h-3ZM4 5h1v1h-1ZM8 5h1v1h-1ZM11 5h2v1h-2ZM4 6h1v1h-1ZM8 6h1v1h-1ZM11 6h1v1h-1ZM13 6h2v1h-2ZM1 7h2v1h-2ZM4 7h1v1h-1ZM8 7h1v1h-1ZM11 7h1v1h-1ZM14 7h1v1h-1ZM0 8h1v1h-1ZM3 8h2v1h-2ZM8 8h1v1h-1ZM11 8h1v1h-1ZM13 8h1v1h-1ZM15 8h1v1h-1ZM0 9h1v1h-1ZM4 9h1v1h-1ZM13 9h1v1h-1ZM15 9h1v1h-1ZM1 10h1v1h-1ZM15 10h1v1h-1ZM2 11h1v1h-1ZM15 11h1v1h-1ZM2 12h1v1h-1ZM15 12h1v1h-1ZM3 13h1v1h-1ZM15 13h1v1h-1ZM4 14h1v1h-1ZM14 14h1v1h-1ZM5 15h1v1h-1ZM13 15h1v1h-1ZM5 16h1v1h-1ZM13 16h1v1h-1ZM5 17h9v1h-9Z"/>
-      <path fill="#fff" d="M5 1h3v1h-3ZM5 2h3v1h-3ZM5 3h3v1h-3ZM5 4h3v1h-3ZM5 5h3v1h-3ZM9 5h2v1h-2ZM5 6h3v1h-3ZM9 6h2v1h-2ZM12 6h1v1h-1ZM5 7h3v1h-3ZM9 7h2v1h-2ZM12 7h2v1h-2ZM1 8h2v1h-2ZM5 8h3v1h-3ZM9 8h2v1h-2ZM12 8h1v1h-1ZM14 8h1v1h-1ZM1 9h3v1h-3ZM5 9h3v1h-3ZM9 9h2v1h-2ZM12 9h1v1h-1ZM14 9h1v1h-1ZM2 10h13v1h-13ZM3 11h11v1h-11ZM4 12h10v1h-10ZM5 13h8v1h-8ZM6 14h6v1h-6ZM6 16h4v1h-4Z"/>
+  <g class="enter-hand">
+    <g transform="translate(13 10) scale(2)" shape-rendering="crispEdges">
+      <g class="enter-tip">
+        <path d="M4 4V1h1V0h3v1h1v3Z" fill="#0b185b"/>
+        <path d="M5 4V1h3v3Z" fill="#fff"/>
+      </g>
+      <path fill="#0b185b" d="M4 4h1v1h-1ZM8 4h3v1h-3ZM4 5h1v1h-1ZM8 5h1v1h-1ZM11 5h2v1h-2ZM4 6h1v1h-1ZM8 6h1v1h-1ZM11 6h1v1h-1ZM13 6h2v1h-2ZM1 7h2v1h-2ZM4 7h1v1h-1ZM8 7h1v1h-1ZM11 7h1v1h-1ZM14 7h1v1h-1ZM0 8h1v1h-1ZM3 8h2v1h-2ZM8 8h1v1h-1ZM11 8h1v1h-1ZM13 8h1v1h-1ZM15 8h1v1h-1ZM0 9h1v1h-1ZM4 9h1v1h-1ZM13 9h1v1h-1ZM15 9h1v1h-1ZM1 10h1v1h-1ZM15 10h1v1h-1ZM2 11h1v1h-1ZM15 11h1v1h-1ZM2 12h1v1h-1ZM15 12h1v1h-1ZM3 13h1v1h-1ZM15 13h1v1h-1ZM4 14h1v1h-1ZM14 14h1v1h-1ZM5 15h1v1h-1ZM13 15h1v1h-1ZM5 16h1v1h-1ZM13 16h1v1h-1ZM5 17h9v1h-9Z"/>
+      <path fill="#fff" d="M5 4h3v1h-3ZM5 5h3v1h-3ZM9 5h2v1h-2ZM5 6h3v1h-3ZM9 6h2v1h-2ZM12 6h1v1h-1ZM5 7h3v1h-3ZM9 7h2v1h-2ZM12 7h2v1h-2ZM1 8h2v1h-2ZM5 8h3v1h-3ZM9 8h2v1h-2ZM12 8h1v1h-1ZM14 8h1v1h-1ZM1 9h3v1h-3ZM5 9h3v1h-3ZM9 9h2v1h-2ZM12 9h1v1h-1ZM14 9h1v1h-1ZM2 10h13v1h-13ZM3 11h11v1h-11ZM4 12h10v1h-10ZM5 13h8v1h-8ZM6 14h6v1h-6ZM6 16h4v1h-4Z"/>
       <path fill="#9bbefa" d="M8 9h1v1h-1ZM11 9h1v1h-1ZM14 11h1v1h-1ZM3 12h1v1h-1ZM14 12h1v1h-1ZM4 13h1v1h-1ZM13 13h2v1h-2ZM5 14h1v1h-1ZM12 14h2v1h-2ZM6 15h7v1h-7ZM10 16h3v1h-3Z"/>
+    </g>
   </g>
-  <path d="M17 12l-4-4m13-1V3m8 9 4-4" stroke="#f4480b" stroke-width="2.7"/>
-  <use href="#enter-chevron" x="195" y="15"/><use href="#enter-chevron" x="210" y="15"/>
+  <path class="enter-rays" d="M17 12l-4-4m13-1V3m8 9 4-4" stroke="#f4480b" stroke-width="3"/>
+  <g transform="translate(195 15)">
+    <g class="enter-arrow">
+      <use href="#enter-chevron" fill="url(#enter-arrow)"/>
+      <use class="enter-lit" href="#enter-chevron" fill="#ff6815" opacity="0"/>
+    </g>
+  </g>
+  <g transform="translate(210 15)">
+    <g class="enter-arrow enter-next">
+      <use href="#enter-chevron" fill="url(#enter-arrow)"/>
+      <use class="enter-lit" href="#enter-chevron" fill="#ff6815" opacity="0"/>
+    </g>
+  </g>
 </g>
 </svg>
